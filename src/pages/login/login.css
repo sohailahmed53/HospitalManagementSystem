@@ -1,0 +1,119 @@
+/* src/pages/login/login.css */
+
+/* Reset defaults */
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  height: 100%;
+  overflow: hidden;
+  background: #0d0d0d; /* Dark background */
+}
+
+/* Subtle animated floating dots */
+body::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, #444 2px, transparent 2px) repeat;
+  background-size: 40px 40px;
+  animation: floatDots 30s linear infinite;
+  z-index: 0;
+  opacity: 0.2;
+}
+
+@keyframes floatDots {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(20px, 20px); }
+  100% { transform: translate(0, 0); }
+}
+
+/* Center login container */
+.login-page {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* Login card */
+.login-container {
+  background: rgba(20, 20, 20, 0.95);
+  padding: 40px 30px;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  animation: floatCard 6s ease-in-out infinite;
+}
+
+@keyframes floatCard {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+/* Heading */
+.login-container h2 {
+  margin-bottom: 25px;
+  color: #fff;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+/* Input fields */
+.login-container input {
+  width: 100%;
+  padding: 12px 15px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #555;
+  background: #222;
+  color: #fff;
+  font-size: 16px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.login-container input:focus {
+  outline: none;
+  border-color: #00d4ff;
+  box-shadow: 0 0 6px rgba(0, 212, 255, 0.4);
+}
+
+/* Submit button */
+.login-container button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  background: linear-gradient(45deg, #00d4ff, #007bff);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.login-container button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 212, 255, 0.3);
+}
+
+/* Error message */
+.error-message {
+  color: #ff4d4f;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+/* Footer text */
+.footer-text {
+  margin-top: 20px;
+  font-size: 14px;
+  color: #aaa;
+}
